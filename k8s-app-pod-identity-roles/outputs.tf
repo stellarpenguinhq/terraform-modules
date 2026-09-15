@@ -13,6 +13,11 @@ output "aws_efs_csi_role_arn" {
   value       = try(module.aws_efs_csi[0].role_arn, null)
 }
 
+output "aws_efs_csi_node_role_arn" {
+  description = "ARN of the EFS CSI driver node IAM role (null if disabled)"
+  value       = try(module.aws_efs_csi[0].node_role_arn, null)
+}
+
 output "aws_load_balancer_controller_role_arn" {
   description = "ARN of the AWS Load Balancer Controller IAM role (null if disabled)"
   value       = try(module.aws_load_balancer_controller[0].role_arn, null)
